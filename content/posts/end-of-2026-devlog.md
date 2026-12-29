@@ -1,5 +1,5 @@
 +++
-date = '2026-12-20T13:18:15Z'
+date = '2026-12-29T13:18:15Z'
 draft = false
 title = 'End of 2026 Devlog'
 thumbnail = 'images/thumbnails/autumn2026devlog.png'
@@ -21,7 +21,7 @@ While not shown in the video, all 5 of the main party members are now functional
 
 ![alt](images/eo2026/moveupgrades.png)
 
-I wont talk about the specific playstyles of each character just yet, I'll do that when their upgrades are finalised so I can also showcase how their upgrades shape their gameplay. I'm still in the process of designing and implementing these variants as there's 80 moves in total (4 moves with 4 variants each per character = 18 move variants per character x 5 characters = 80 move variants), so it'll take me a bit more time to design and debug. 
+I wont talk about the specific playstyles of each character just yet, I'll do that when their upgrades are finalised so I can also showcase how their upgrades shape their gameplay. I'm still in the process of designing and implementing these variants as there's 80 moves in total (4 moves with 4 variants each per character = 16 move variants per character x 5 characters = 80 move variants), so it'll take me a bit more time to design and debug. 
 
 While a large chunk of recent development time has went towards finalising and fleshing out the combat systems, I've also made a bunch of smaller additions to the overworld, such as roaming behaviour for enemies in the overworld, interactable objects/NPCs, and more.
 
@@ -61,16 +61,18 @@ This is the exact issue I've been having in my structure. Chapters 4-6 have thei
 
 # Conclusion
 
-2026 has very much been the year of establishing the fundaments of the project. I've spent the year working on the characters, the game prototype, my drawing skills, etc. Right now, the prototype is in a mostly feature-complete state. I still have some things to add and some changes to make, but for the most part the gameplay prototype is pretty much almost finished. 
+2026 has very much been the year of establishing the fundamentals of the project. I've spent the year working on the characters, the game prototype, my drawing skills, etc. Right now, the prototype is in a mostly feature-complete state. I still have some things to add and some changes to make, but for the most part the gameplay prototype is pretty much almost finished. 
 
 ![alt](images/eo2026/2024vs2026.png)
 
-As for my drawing, my skills have also improved tremedously as shown above. Over the last 2 years I've been working very very very very very hard at learning to draw and I'm beginning to get somewhere with it now. It is impossible for me to predict what can happen in the future, but given my current rate of progress, I wouldn't be surprised if I was ready to begin making finalised art for the game within another year. 
+As for my drawing, my skills have also improved tremendously as shown above. Over the last 2 years I've been working very very very very very hard at learning to draw and I'm beginning to get somewhere with it now. It is impossible for me to predict what can happen in the future, but given my current rate of progress, I wouldn't be surprised if I was ready to begin making finalised art for the game within another year. 
 
-I think I said it before, but I said I'm not bothering to make any finalised visual assets just yet as there is a lot of programming that still needs to be done and I can simply continue improving my drawing skills in the meantime. Well now a good chunk of the programming groundwork has been done, and the next steps are touches like map design, GUI, VFX, and dialogue scenes. Those things don't require finalised drawings yet of course, but having some placeholder concepts would be seriously handy. I also need to begin planning the visuals of what the physical environments, so some environmental concepts would be great too.
+I think I said it before, but I said I'm not bothering to make any finalised visual assets just yet as there is a lot of programming that still needs to be done and I can simply continue improving my drawing skills in the meantime. Well now a good chunk of the programming groundwork has been done, and the next steps are touches like map design, GUI, VFX, and dialogue scenes. Those things don't require finalised drawings yet of course, but having some placeholder concepts would be seriously handy. I also need to begin planning the visuals of what the physical environments would look like, so some environmental concepts would be great too.
 
 Basically, I made some of the game, and now I need to make more of the game.
 
-Also last time, I said I would've thought of a name for the game by now. I still haven't, sorry ^ ^; I'm pretty bad at naming things, and I want the name to be something I'm really happy with not just any random name I pulled out of my ass. To make a name that's appropriately encompasing of the game in a way I want for it, I think I just need to do a bit more work on the aesthetics and "feel" of the game. That way I can tailor the name to fit the vibes I'm aiming for too, I'll come up with something eventually, I promise :P 
+Also last time, I said I would've thought of a name for the game by now. I still haven't, sorry ^ ^; I'm pretty bad at naming things, and I want the name to be something I'm really happy with not just any random name I pulled out of my ass. To make a name that's appropriately encompassing of the game in a way I want for it, I think I just need to do a bit more work on the aesthetics and "feel" of the game. That way I can tailor the name to fit the vibes I'm aiming for too, I'll come up with something eventually, I promise :P 
 
 For now, I've taken a small 1-2 week long break from working on the project due to being really busy with work, but with the new year I am going to be back to business as usual!
+
+Thank you for reading and happy new year!
