@@ -1,7 +1,27 @@
 {{ define "main" }}
 
 <article>
-    <h1>{{ .Title }}</h1>
+<nav class="art-page-navigation">
+
+    <div class="art-page-previous">
+        {{ with .NextInSection }}
+            <a href="{{ .RelPermalink }}">
+                ← Previous
+                <span>{{ .Title }}</span>
+            </a>
+        {{ end }}
+    </div>
+
+    <div class="art-page-next">
+        {{ with .PrevInSection }}
+            <a href="{{ .RelPermalink }}">
+                Next →
+                <span>{{ .Title }}</span>
+            </a>
+        {{ end }}
+    </div>
+
+</nav>
 
     {{ if .Params.toc }}
         <aside {{ if .Params.tocBorder }} class="toc" {{ end }}>
@@ -18,4 +38,28 @@
         </h4>
          </p>
 </article>
+
+
+<nav class="art-page-navigation">
+
+    <div class="art-page-previous">
+        {{ with .NextInSection }}
+            <a href="{{ .RelPermalink }}">
+                ← Previous
+                <span>{{ .Title }}</span>
+            </a>
+        {{ end }}
+    </div>
+
+    <div class="art-page-next">
+        {{ with .PrevInSection }}
+            <a href="{{ .RelPermalink }}">
+                Next →
+                <span>{{ .Title }}</span>
+            </a>
+        {{ end }}
+    </div>
+
+</nav>
+
 {{ end }}
