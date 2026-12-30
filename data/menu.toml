@@ -1,6 +1,6 @@
 [[entries]]
 
-title = "Index"
+title = "Home"
   url = ""
 
 [[entries]]
@@ -15,7 +15,3 @@ title = "Art"
 [[entries]]
 title = "Games"
   url = "games"
-
-[[entries]]
-title = "About"
-  url = "about"

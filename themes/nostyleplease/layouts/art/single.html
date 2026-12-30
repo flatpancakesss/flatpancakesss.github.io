@@ -1,7 +1,27 @@
+
 {{ define "main" }}
 
 <article>
-<nav class="art-page-navigation">
+    <h1 class="post-meta">
+
+        <h1>
+            <span>{{ .Title }}</span>
+        </h1>
+
+        <h4>
+            <time datetime="{{ .Date }}">
+                {{ .Date | time.Format site.Params.theme_config.date_format }}
+            </time>
+        </h4>
+    </h1>
+
+    {{ if .Params.toc }}
+        <aside {{ if .Params.tocBorder }} class="toc" {{ end }}>
+            {{ .TableOfContents }}
+        </aside>
+    {{ end }}
+    
+    <nav class="art-page-navigation">
 
     <div class="art-page-previous">
         {{ with .NextInSection }}
@@ -23,22 +43,9 @@
 
 </nav>
 
-    {{ if .Params.toc }}
-        <aside {{ if .Params.tocBorder }} class="toc" {{ end }}>
-            {{ .TableOfContents }}
-        </aside>
-    {{ end }}
-
     {{ .Content }}
-            <p class="post-meta">
-        <h4>
-        <time datetime="{{ .Date }}">
-            Posted on {{ .Date | time.Format site.Params.theme_config.date_format }}
-        </time>
-        </h4>
-         </p>
-</article>
 
+</article>
 
 <nav class="art-page-navigation">
 

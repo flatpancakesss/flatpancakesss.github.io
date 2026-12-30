@@ -1,6 +1,28 @@
+
 {{ define "main" }}
 
-
 {{ .Content }}
+
+{{ $art := where site.RegularPages "Section" "art" }}
+{{ $recent := first 8 (sort $art "Date" "desc") }}
+
+<div class="recent-art">
+    <div class="recent-art-grid">
+        {{ range $recent }}
+            <a href="{{ .RelPermalink }}">
+                <div class="recent-art-image">
+                    <img src="{{ .Params.thumbnail }}" alt="{{ .Title }}">
+                </div>
+                <div class="recent-art-date">
+                    {{ .Date.Format "2006-01-02" }}
+                </div>
+            </a>
+        {{ end }}
+    </div>
+
+    <a class="recent-art-link" href="/art/">
+        View all →
+    </a>
+</div>
 
 {{ end }}

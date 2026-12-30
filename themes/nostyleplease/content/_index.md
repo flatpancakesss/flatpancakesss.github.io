@@ -1,18 +1,49 @@
 +++
-title =  ""
-date = 2022-08-25T21:30:04+08:00
+date = '2025-08-24T18:58:36+01:00'
 draft = false
+title = 'About Me'
 +++
-# Home
+# @flatpancakesss
 
-## ♡ Welcome
+<div class = "socials"> 
 
-Hello! This is my personal website, thank you for visiting. There's not much to see on this page, maybe I'll put something here one day, but for now click on any of the buttons above to view the actual contents.
+<div class="about-post">
+            <div class="about-header">
+                <a class="about-thumbnail" href="https://www.pixiv.net/en/users/53132406">
+                        <img src="/images/ABOUT-pixivLogo.png" class="about-bg-image">
+                    <div class="about-bg-image about-hover-filter"></div>
+                </a>
+            </div>
+</div>
 
-## ♡ Special thanks
+<div class="about-post">
+            <div class="about-header">
+                <a class="about-thumbnail" href="https://x.com/flatpancakesss">
+                        <img src="/images/ABOUT-X.jpg" class="about-bg-image">
+                    <div class="about-bg-image about-hover-filter"></div>
+                </a>
+            </div>
+</div>
 
-Thank you to [CHFR](https://chfr.link/) for helping me with setup and technical support!
+<div class="about-post">
+            <div class="about-header">
+                <a class="about-thumbnail" href="https://www.youtube.com/@flatpancakesss/">
+                        <img src="/images/ABOUT-YT.png" class="about-bg-image">
+                    <div class="about-bg-image about-hover-filter"></div>
+                </a>
+            </div>
+</div>
 
-#### Last updated: 2026-11-25. All dates are displayed in YYYY/MM/DD.
+</div>
 
-![alt text](images/hellochat.gif)
+## ♡ Hello!
+
+I love drawing, game development, and music theory + composition. I also like console modding, 2000s/2010s era video games, and playing piano/guitar.
+
+I specialise in drawing cute girls, and designing and developing gameplay systems. My works are primarily made with Clip Studio Paint EX and GameMaker.
+
+My dream is to one day make an original game with characters and a world that people enjoy.
+
+
+
+## ♡ Art
