@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   {{/* Page title */}}
-  <title>
-    {{ if not .IsHome }}
-      {{ .Title }} - {{ .Site.Title }}
-    {{ else }}
-      {{ .Site.Title }}
-    {{ end }}
-  </title>
+<title>
+  {{ if .IsHome }}
+    {{ .Site.Title }}
+  {{ else if eq .Section "art" }}
+    {{ .Date.Format "2006-01-02" }} - {{ .Title }}
+  {{ else }}
+    {{ .Title }} - {{ .Site.Title }}
+  {{ end }}
+</title>
 
   {{/* Description */}}
   {{ $description := .Description | default .Site.Params.description }}
@@ -24,7 +26,6 @@
   {{ end }}
 
   {{/* Open Graph metadata (Discord, Facebook, etc.) */}}
-  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
   <meta property="og:site_name" content="{{ .Site.Title }}" />
   <meta property="og:title" content="{{ .Title | default .Site.Title }}" />
   <meta property="og:url" content="{{ .Permalink }}" />
@@ -33,11 +34,17 @@
     <meta property="og:description" content="{{ . | plainify | htmlEscape }}" />
   {{ end }}
 
-  {{/* Preview image: page image, thumbnail, or site default */}}
   {{ $image := .Params.thumbnail | default .Site.Params.defaultImage }}
+
+{{ if eq .Section "art" }}
+  {{ with .Resources.GetMatch "images/*" }}
+    {{ $image = .RelPermalink }}
+  {{ end }}
+{{ else }}
   {{ with .Params.images }}
     {{ $image = index . 0 }}
   {{ end }}
+{{ end }}
 
   {{ with $image }}
     <meta property="og:image" content="{{ . | absURL }}" />

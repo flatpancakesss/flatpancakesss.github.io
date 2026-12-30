@@ -14,4 +14,4 @@ theme = 'nostyleplease'
 
       [params]
     description = "My personal website."
-    images = ["/images/art/26-12-29.png"]
+    defaultImage = "images/art/26-12-29.png"
