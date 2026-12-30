@@ -1,22 +1,68 @@
+
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {{ if .IsPage }} <meta name="description" content="{{ .Summary }}">  {{ end }}
 
+  {{/* Page title */}}
   <title>
     {{ if not .IsHome }}
-      {{ .Title }}
+      {{ .Title }} - {{ .Site.Title }}
     {{ else }}
-      {{ $.Site.Title }}
+      {{ .Site.Title }}
     {{ end }}
   </title>
 
+  {{/* Description */}}
+  {{ $description := .Description | default .Site.Params.description }}
+  {{ if and .IsPage .Summary }}
+    {{ $description = .Summary }}
+  {{ end }}
 
+  {{ with $description }}
+    <meta name="description" content="{{ . | plainify | htmlEscape }}" />
+  {{ end }}
+
+  {{/* Open Graph metadata (Discord, Facebook, etc.) */}}
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+  <meta property="og:site_name" content="{{ .Site.Title }}" />
+  <meta property="og:title" content="{{ .Title | default .Site.Title }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+
+  {{ with $description }}
+    <meta property="og:description" content="{{ . | plainify | htmlEscape }}" />
+  {{ end }}
+
+  {{/* Preview image: page image, thumbnail, or site default */}}
+  {{ $image := .Params.thumbnail | default .Site.Params.defaultImage }}
+  {{ with .Params.images }}
+    {{ $image = index . 0 }}
+  {{ end }}
+
+  {{ with $image }}
+    <meta property="og:image" content="{{ . | absURL }}" />
+  {{ end }}
+
+  {{/* Twitter metadata */}}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ .Title | default .Site.Title }}" />
+  {{ with $description }}
+    <meta name="twitter:description" content="{{ . | plainify | htmlEscape }}" />
+  {{ end }}
+  {{ with $image }}
+    <meta name="twitter:image" content="{{ . | absURL }}" />
+  {{ end }}
+
+  {{/* Favicon */}}
   <link rel="shortcut icon" type="image/x-icon" href="{{ $.Site.Params.favicon | relURL }}" />
+
+  {{/* Stylesheet */}}
   {{ $options := (dict "outputStyle" "compressed" "enableSourceMap" (not hugo.IsProduction)) }}
   {{ $sass := resources.Get "css/main.scss" }}
   {{ $style := $sass | css.Sass $options | resources.Fingerprint "sha512" }}
   <link rel="stylesheet" href="{{ $style.Permalink | relURL }}" integrity="{{ $style.Data.Integrity }}" />
-  {{ if .Params.mathjax }} {{ partial "mathjax.html" . }} {{ end }}
+
+  {{ if .Params.mathjax }}
+    {{ partial "mathjax.html" . }}
+  {{ end }}
 </head>

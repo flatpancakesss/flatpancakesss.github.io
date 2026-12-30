@@ -40,7 +40,7 @@ title = 'About Me'
 
 I love drawing, game development, and music theory + composition. I also like console modding, 2000s/2010s era video games, and playing piano/guitar.
 
-I specialise in drawing cute girls, and designing and developing gameplay systems. My works are primarily made with Clip Studio Paint EX and GameMaker.
+I specialise in drawing cute girls, and designing and developing gameplay systems. I've been drawing since 2024, and programming since 2009.
 
 My dream is to one day make an original game with characters and a world that people enjoy.
 
