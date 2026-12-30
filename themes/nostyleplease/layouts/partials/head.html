@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   {{/* Page title */}}
-<title>
-  {{ if .IsHome }}
-    {{ .Site.Title }}
-  {{ else if eq .Section "art" }}
-    {{ .Date.Format "2006-01-02" }} - {{ .Title }}
-  {{ else }}
-    {{ .Title }} - {{ .Site.Title }}
-  {{ end }}
-</title>
+  <title>
+    {{ if .IsHome }}
+      {{ .Site.Title }}
+    {{ else }}
+      {{ .Title }} - {{ .Site.Title }}
+    {{ end }}
+  </title>
 
   {{/* Description */}}
   {{ $description := .Description | default .Site.Params.description }}
@@ -25,26 +23,30 @@
     <meta name="description" content="{{ . | plainify | htmlEscape }}" />
   {{ end }}
 
-  {{/* Open Graph metadata (Discord, Facebook, etc.) */}}
+  {{/* Open Graph metadata */}}
   <meta property="og:site_name" content="{{ .Site.Title }}" />
-  <meta property="og:title" content="{{ .Title | default .Site.Title }}" />
+
+  <meta property="og:title" content="{{ if eq .Section "art" }}{{ .Date.Format "2006-01-02" }} - {{ .Title }}{{ else }}{{ .Title | default .Site.Title }}{{ end }}" />
+
   <meta property="og:url" content="{{ .Permalink }}" />
 
   {{ with $description }}
     <meta property="og:description" content="{{ . | plainify | htmlEscape }}" />
   {{ end }}
 
+  {{/* Preview image */}}
   {{ $image := .Params.thumbnail | default .Site.Params.defaultImage }}
 
-{{ if eq .Section "art" }}
-  {{ with .Resources.GetMatch "images/*" }}
-    {{ $image = .RelPermalink }}
+  {{ if eq .Section "art" }}
+    {{ with .Params.thumbnail }}
+      {{ $filename := path.Base . }}
+      {{ $image = printf "/images/art/%s" $filename }}
+    {{ end }}
+  {{ else }}
+    {{ with .Params.images }}
+      {{ $image = index . 0 }}
+    {{ end }}
   {{ end }}
-{{ else }}
-  {{ with .Params.images }}
-    {{ $image = index . 0 }}
-  {{ end }}
-{{ end }}
 
   {{ with $image }}
     <meta property="og:image" content="{{ . | absURL }}" />
@@ -52,10 +54,13 @@
 
   {{/* Twitter metadata */}}
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ .Title | default .Site.Title }}" />
+
+  <meta name="twitter:title" content="{{ if eq .Section "art" }}{{ .Date.Format "2006-01-02" }} - {{ .Title }}{{ else }}{{ .Title | default .Site.Title }}{{ end }}" />
+
   {{ with $description }}
     <meta name="twitter:description" content="{{ . | plainify | htmlEscape }}" />
   {{ end }}
+
   {{ with $image }}
     <meta name="twitter:image" content="{{ . | absURL }}" />
   {{ end }}
